@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic · Yizhen Lao</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="academic.css">
+</head>
+<body class="academic-page">
+  <a class="skip" href="#academic-content" data-ac="skip">Skip to academic history</a>
+  <header class="academic-header">
+    <h1 data-ac="title">Academic</h1>
+    <button type="button" class="academic-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="academic-menu" aria-expanded="false"></button>
+    <figure class="academic-figure">
+      <div class="academic-cover changsha-sunset">
+        <img src="assets/academic-changsha-sunset.webp" width="2048" height="865" alt="Traffic on a broad avenue in Changsha at sunset, seen through a rain-speckled windshield" data-alt-zh="透过带着雨滴的挡风玻璃，望向长沙落日下的大道和车流" fetchpriority="high">
+      </div>
+      <figcaption><i data-zh="长沙的日落大道">Sunset Boulevard in Changsha</i></figcaption>
+    </figure>
+  </header>
+  <main id="academic-content">
+    <div class="academic-content">
+      <section class="academic-section" aria-labelledby="experience-title">
+        <h2 id="experience-title" data-ac="experience">Professional Experience</h2>
+        <div id="experience-entries"></div>
+      </section>
+      <section class="academic-section" aria-labelledby="education-title">
+        <h2 id="education-title" data-ac="education">Education</h2>
+        <div id="education-entries"></div>
+      </section>
+    </div>
+  </main>
+  <section class="academic-reflections" aria-labelledby="reflections-title">
+    <h2 id="reflections-title" data-ac="reflections">Reflections</h2>
+    <nav aria-labelledby="reflections-title">
+      <a href="invited-talks.html" data-ac="talks">Invited Talks</a>
+      <a href="awards.html" data-ac="awards">Awards</a>
+      <a href="academic.html" aria-current="page" data-ac="title">Academic</a>
+      <a href="publications.html" data-ac="publications">Publications</a>
+    </nav>
+  </section>
+  <footer class="academic-footer">© <a href="index.html" data-ac="name">Yizhen Lao</a></footer>
+  <dialog id="academic-menu" aria-labelledby="menu-name">
+    <button type="button" class="academic-toggle" aria-label="Close menu" autofocus></button>
+    <a class="academic-name" id="menu-name" href="index.html#top" data-ac="name">Yizhen Lao</a>
+    <div class="academic-language">
+      <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+    <nav class="academic-links">
+      <div>
+        <h2><a href="index.html#selected-work" data-ac="selected">Selected Work</a></h2>
+        <a href="index.html#selected-work"><span data-ac="project">Weaving with AI</span><time datetime="2026">2026</time></a>
+      </div>
+      <div>
+        <h2><a href="index.html#reflections" data-ac="reflections">Reflections</a></h2>
+        <div id="academic-menu-reflections"></div>
+      </div>
+      <div>
+        <a href="index.html#about" data-ac="about">About</a>
+        <a href="bio.html" data-ac="bio">Bio</a>
+      </div>
+    </nav>
+  </dialog>
+  <script src="language.js"></script>
+  <script src="academic.js"></script>
+</body>
+</html>

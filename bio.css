@@ -1,0 +1,42 @@
+.bio-page { background: #eee; }
+.bio-layout { display: grid; grid-template-columns: 40.1% minmax(0, 1fr); min-height: 100vh; }
+.bio-portrait { position: sticky; top: 0; height: 100vh; height: 100svh; margin: 0; overflow: hidden; background: #222; }
+.bio-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); }
+.bio-panel { position: relative; padding: clamp(26px, 1.7vw, 38px) clamp(28px, 4.1vw, 100px) 80px; min-width: 0; }
+.bio-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bio-name { font: 500 clamp(28px, 1.85vw, 40px)/1.15 var(--serif); letter-spacing: -.035em; }
+.bio-menu-toggle { display: grid; align-content: center; gap: 6px; width: 38px; height: 36px; border: 0; background: none; padding: 4px; }
+.bio-menu-toggle span { display: block; width: 30px; height: 3px; background: var(--ink); transition: transform .2s; }
+.bio-menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.bio-menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+.bio-menu {
+  position: absolute; z-index: 3; right: clamp(28px, 4.1vw, 100px); top: 76px;
+  min-width: 210px; background: #eee; border: 1px solid #090c1d44; padding: 18px 22px;
+  box-shadow: 0 12px 24px #090c1d18;
+  font: 700 12px/1.5 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.bio-menu > a { display: block; padding: 7px 0; }
+.bio-language { display: flex; gap: 7px; align-items: center; border-top: 1px solid #090c1d33; margin-top: 10px; padding-top: 10px; }
+.bio-language button { border: 0; background: none; padding: 2px 0; opacity: .55; }
+.bio-language button[aria-pressed="true"] { opacity: 1; }
+.bio-copy { max-width: 780px; margin-top: clamp(38px, 2.8vw, 65px); font: 500 clamp(20px, 1.32vw, 29px)/1.57 var(--serif); }
+.bio-email { display: inline-block; color: #090c1d99; margin-bottom: 1.25em; }
+.bio-copy p { margin: 0 0 1.65em; }
+.bio-copy p a { font-style: italic; border-bottom: 1px solid #090c1d55; }
+.bio-copy .bio-resources { font-size: .8em; }
+@media (max-width: 560px) {
+  .bio-layout { display: flex; flex-direction: column; }
+  .bio-portrait { position: relative; height: 56svh; min-height: 280px; }
+  .bio-portrait img { object-position: center 35%; }
+  .bio-panel { padding: 24px 22px 40px; }
+  .bio-copy { margin-top: 30px; font-size: 20px; }
+  .bio-menu { right: 22px; top: 65px; }
+}
+
+@media (min-width: 561px) and (max-width: 900px) {
+  .bio-panel { padding: 22px 20px 50px; }
+  .bio-name { font-size: 25px; }
+  .bio-copy { margin-top: 32px; font-size: 18px; line-height: 1.5; }
+  .bio-menu { right: 20px; top: 64px; }
+  .bio-menu-toggle span { width: 24px; height: 2px; }
+}

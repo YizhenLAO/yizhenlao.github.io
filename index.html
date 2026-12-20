@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yizhen Lao, Professor at the School of Design, Hunan University. Research at the intersection of AI, design and spatial computing.">
+  <title>Yizhen Lao · AI &amp; Design</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <main>
+    <section class="hero" id="top" aria-label="Featured research">
+      <div class="hero-media" aria-hidden="true">
+        <img id="hero-image" src="assets/hero-gfi.gif" alt="">
+      </div>
+      <div class="hero-shade"></div>
+      <header class="site-header" id="site-header">
+        <div class="brand">
+          <h1 class="brand-name" data-i18n="name">Yizhen Lao</h1>
+          <span class="brand-sub"><span data-i18n="professor">Professor</span><br><a href="https://design.hnu.edu.cn/" target="_blank" rel="noopener"><em data-i18n="school">School of Design, Hunan University</em></a></span>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#about" data-i18n="about">About</a>
+          <a href="#reflections" data-i18n="reflections">Reflections</a>
+          <a href="#selected-work" data-i18n="selected">Selected Work</a>
+        </nav>
+        <div class="language" aria-label="Language">
+          <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        </div>
+      </header>
+      <a class="link-bottom" href="#about" aria-label="About"></a>
+      <div class="hero-footer">
+        <div class="reel-controls" aria-label="Featured image controls">
+          <button type="button" class="slide-button" data-slide="0" aria-label="Animation 1" aria-pressed="true"></button>
+          <button type="button" class="slide-button" data-slide="1" aria-label="Animation 2" aria-pressed="false"></button>
+          <button type="button" class="slide-button" data-slide="2" aria-label="Animation 3" aria-pressed="false"></button>
+          <button type="button" id="reel-pause" class="pause-button" aria-label="Pause animation">Ⅱ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-heading"><span class="section-number">01</span><h2 data-i18n="about">About</h2></div>
+      <div class="about-grid">
+        <div class="portrait-wrap"><img src="assets/portrait.png" alt="Yizhen Lao" loading="lazy"></div>
+        <div class="about-copy">
+          <p class="eyebrow muted" data-i18n="position">Professor · Hunan University</p>
+          <h3 data-i18n="name">Yizhen Lao</h3>
+          <p data-i18n="aboutText">I am a professor at the School of Design, Hunan University. My research connects computer vision and media computing with immersive perception, interaction design and the digital preservation of cultural heritage.</p>
+          <a class="text-link" href="bio.html"><span data-i18n="viewBio">View bio</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section reflections" id="reflections">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <h2 data-i18n="reflections">Reflections</h2>
+      </div>
+      <div class="reflection-list">
+        <a id="invited-talks" class="reflection-row" href="invited-talks.html"><span class="item-number">01</span><span data-i18n="talks">Invited Talks</span><span class="expand-icon" aria-hidden="true">↗</span></a>
+        <a id="awards" class="reflection-row" href="awards.html"><span class="item-number">02</span><span data-i18n="awards">Awards</span><span class="expand-icon" aria-hidden="true">↗</span></a>
+        <a id="academic" class="reflection-row" href="academic.html"><span class="item-number">03</span><span data-i18n="academic">Academic</span><span class="expand-icon" aria-hidden="true">↗</span></a>
+        <a class="reflection-row" href="publications.html"><span class="item-number">04</span><span data-i18n="publications">Publications</span><span class="expand-icon" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section selected" id="selected-work">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <h2 data-i18n="selected">Selected Work</h2>
+        <span class="heading-count">01</span>
+      </div>
+      <article class="project">
+        <button class="project-title-link" type="button" data-dialog="project">
+          <span data-i18n="projectTitle">Weaving with AI</span><time datetime="2026">2026</time>
+        </button>
+      </article>
+      <div class="work-background" aria-hidden="true"><img src="assets/reel-1.webp" alt="" loading="lazy"></div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <span data-i18n="name">Yizhen Lao</span>
+    <a href="mailto:yizhenlao@hnu.edu.cn">yizhenlao@hnu.edu.cn</a>
+    <a href="#top" data-i18n="backTop">Back to top ↑</a>
+  </footer>
+  <dialog id="detail-dialog">
+    <button type="button" class="dialog-close" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script src="language.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

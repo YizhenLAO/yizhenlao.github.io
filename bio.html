@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yizhen Lao · Biography</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="bio.css">
+</head>
+<body class="bio-page">
+  <a class="skip" href="#biography">Skip to biography</a>
+  <div class="bio-layout">
+    <figure class="bio-portrait">
+      <img src="assets/portrait.png" alt="Yizhen Lao">
+    </figure>
+    <div class="bio-panel">
+      <header class="bio-header">
+        <a class="bio-name" href="index.html#top" data-bio="name">Yizhen Lao</a>
+        <button type="button" class="bio-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="bio-menu"><span></span><span></span></button>
+      </header>
+      <nav class="bio-menu" id="bio-menu" aria-label="Navigation" hidden>
+        <a href="index.html#top" data-bio="home">Home</a>
+        <a href="index.html#selected-work" data-bio="selected">Selected Work</a>
+        <a href="index.html#reflections" data-bio="reflections">Reflections</a>
+        <a href="index.html#about" data-bio="about">About</a>
+        <div class="bio-language" aria-label="Language">
+          <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        </div>
+      </nav>
+      <main class="bio-copy" id="biography">
+        <a class="bio-email" href="mailto:yizhenlao@hnu.edu.cn">yizhenlao@hnu.edu.cn</a>
+        <p data-bio-html="intro"></p>
+        <p data-bio-html="research"></p>
+        <p data-bio-html="career"></p>
+        <p class="bio-resources"><a href="assets/CV.pdf" data-bio="cv">Download CV</a> · <a href="publications.html" data-bio="publications">Publications</a></p>
+      </main>
+    </div>
+  </div>
+  <script src="language.js"></script>
+  <script src="bio.js"></script>
+</body>
+</html>
