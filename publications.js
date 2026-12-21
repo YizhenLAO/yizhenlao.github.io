@@ -42,6 +42,22 @@ function paperResources(paper,name){
   }
   return group;
 }
+function paperVenue(paper){
+  const venue=document.createElement('p');
+  venue.className='paper-venue';
+  const name=paper.venue.replace(/,?\s*\b\d{4}\s*$/,'').trim().replace(/[.。]$/,'');
+  const isConference=/\b(Conference|Symposium|Workshop)\b|^ACM Multimedia\b/i.test(name);
+  const acronym=isConference && name.match(/\(([^()]+)\)$/);
+  if(acronym){
+    const bold=document.createElement('strong');
+    bold.textContent=acronym[1];
+    venue.append(name.slice(0,acronym.index+1),bold,')');
+  }else{
+    venue.textContent=name;
+  }
+  venue.append(' '+paper.year);
+  return venue;
+}
 function renderPapers(){
   const list=document.querySelector('.pub-list');
   list.replaceChildren();
@@ -70,9 +86,7 @@ function renderPapers(){
     title.append(externalLink(primary,name));
     const authors=document.createElement('p');authors.className='paper-authors';
     authors.textContent=paper.authors.replace(/，/g,', ').replace(/,\s*/g,', ').trim();
-    const venue=document.createElement('p');venue.className='paper-venue';
-    venue.textContent=paper.venue.replace(/,?\s*\b\d{4}\s*$/,'').trim().replace(/[.。]$/,'')+' '+paper.year;
-    copy.append(title,authors,venue,paperResources(paper,name));row.append(thumb,copy);list.append(row);
+    copy.append(title,authors,paperVenue(paper),paperResources(paper,name));row.append(thumb,copy);list.append(row);
   });
 }
 function renderYears(){
