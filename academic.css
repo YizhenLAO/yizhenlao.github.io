@@ -79,10 +79,8 @@
 .academic-figure i { font-weight: 500; }
 .talks-page .academic-cover { background: #e4e5e0; }
 .talks-page .academic-cover img { filter: grayscale(1); mix-blend-mode: multiply; }
-.awards-page .academic-cover img {
-  filter: saturate(.45) brightness(1.23) contrast(1.06);
-  mix-blend-mode: normal;
-}
+.awards-page .academic-cover { aspect-ratio: 3 / 1; background: #f3eee8; }
+.awards-page .academic-cover img { object-fit: contain; }
 
 /* Dates and headings align with the right column. */
 #academic-content { display: flow-root; }
