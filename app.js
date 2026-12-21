@@ -70,7 +70,11 @@ function setLanguage(next){
   updateSlide();
   if(dialog.open) renderDialog(dialogKind);
 }
-const slides=[{name:'hero-gfi',duration:12000},{name:'hero-video2',duration:8200},{name:'hero-video3',duration:15000}];
+const slides=[
+  {name:'hero-video3',duration:15000},
+  {name:'hero-video2',duration:8200},
+  {name:'hero-gfi',duration:12000}
+];
 let slideIndex=0, slideTimer;
 function updateSlide(){
   clearTimeout(slideTimer);
