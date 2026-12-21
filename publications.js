@@ -1,6 +1,14 @@
 const labels={
-  en:{home:'Home',selected:'Selected Work',reflections:'Reflections',bio:'Bio'},
-  zh:{home:'首页',selected:'精选作品',reflections:'学术与动态',bio:'个人履历'}
+  en:{home:'Home',selected:'Selected Work',reflections:'Reflections',bio:'Bio',
+    equal:'# Contributed Equally', corresponding:'* Corresponding Author', filter:'Filter by year',
+    Project:'Project',Code:'Code',Supplement:'Supplement',Data:'Data',Video:'Video',
+    preprint:'preprint',review:'under review',coming:'coming soon',ieee:'IEEE Xplore',
+    access:'The IEEE PDF viewer may require institutional access.'},
+  zh:{home:'首页',selected:'精选作品',reflections:'学术与动态',bio:'个人履历',
+    equal:'# 共同第一作者', corresponding:'* 通讯作者', filter:'按年份筛选',
+    Project:'项目主页',Code:'代码',Supplement:'补充材料',Data:'数据',Video:'视频',
+    preprint:'预印本',review:'审核中',coming:'即将发布',ieee:'IEEE Xplore',
+    access:'IEEE 全文可能需要机构访问权限。'}
 };
 const menu=document.querySelector('#pub-menu'), toggle=document.querySelector('.pub-menu-toggle');
 const years=[...new Set(PAPERS.map(p=>p.year))].sort((a,b)=>b-a);
@@ -10,32 +18,66 @@ function setMenu(open){
   toggle.setAttribute('aria-expanded',String(open));
   toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
 }
+function externalLink(url,text){
+  const a=document.createElement('a');
+  a.href=url;
+  a.target='_blank';
+  a.rel='noopener';
+  a.textContent=text;
+  return a;
+}
+function paperResources(paper,name){
+  const group=document.createElement('div');
+  group.className='paper-resources';
+  for(const {label,url,note} of paper.links){
+    const link=externalLink(url,labels[lang][label] || label);
+    if(note){
+      const detail=document.createElement('span');
+      detail.textContent=lang==='zh'?'（'+labels[lang][note]+'）':' ('+labels[lang][note]+')';
+      link.append(detail);
+      if(note==='ieee') link.title=labels[lang].access;
+    }
+    link.setAttribute('aria-label',link.textContent+' — '+name);
+    group.append(link);
+  }
+  return group;
+}
 function renderPapers(){
   const list=document.querySelector('.pub-list');
   list.replaceChildren();
-  PAPERS.forEach((paper,i)=>{
+  PAPERS.forEach(paper=>{
     if(selectedYear!==-1 && paper.year!==selectedYear)return;
     const row=document.createElement('article');row.className='paper-row';
-    const primary=paper.links.find(l=>l.label.toLowerCase()==='pdf')||paper.links[0];
-    const thumb=document.createElement(primary?'a':'span');thumb.className='paper-image';
-    if(primary){thumb.href=primary.url;thumb.target='_blank';thumb.rel='noopener';thumb.setAttribute('aria-label',paper.title);}
-    const img=document.createElement('img');
-    img.src='assets/thumbnails/paper-'+String(i).padStart(2,'0')+'.webp';
-    img.alt='';img.loading='lazy';thumb.append(img);
+    const name=lang==='zh'?(paper.zh||paper.title):paper.title;
+    const primary=paper.article || paper.links[0].url;
+    const thumb=externalLink(primary,'');
+    thumb.className='paper-image';
+    thumb.setAttribute('aria-label',name);
+    if(paper.thumbnail){
+      const img=document.createElement('img');
+      img.src='assets/thumbnails/'+paper.thumbnail;
+      img.alt='';img.width=100;img.height=100;img.loading='lazy';thumb.append(img);
+    }else{
+      thumb.classList.add('paper-journal');
+      const journal=document.createElement('strong');
+      journal.textContent=paper.coverLabel;
+      const issue=document.createElement('span');
+      issue.textContent='Vol. '+paper.volume+' · '+paper.year;
+      thumb.append('IEEE',journal,issue);
+    }
     const copy=document.createElement('div');copy.className='paper-copy';
     const title=document.createElement('h2');title.className='paper-title';
-    const name=lang==='zh'?(paper.zh||paper.title):paper.title;
-    if(primary){const a=document.createElement('a');a.href=primary.url;a.target='_blank';a.rel='noopener';a.textContent=name;title.append(a);}
-    else title.textContent=name;
+    title.append(externalLink(primary,name));
     const authors=document.createElement('p');authors.className='paper-authors';
     authors.textContent=paper.authors.replace(/，/g,', ').replace(/,\s*/g,', ').trim();
     const venue=document.createElement('p');venue.className='paper-venue';
     venue.textContent=paper.venue.replace(/,?\s*\b\d{4}\s*$/,'').trim().replace(/[.。]$/,'')+' '+paper.year;
-    copy.append(title,authors,venue);row.append(thumb,copy);list.append(row);
+    copy.append(title,authors,venue,paperResources(paper,name));row.append(thumb,copy);list.append(row);
   });
 }
 function renderYears(){
   const bar=document.querySelector('.pub-years');bar.replaceChildren();
+  bar.setAttribute('aria-label',labels[lang].filter);
   for(const year of [...years,-1]){
     const b=document.createElement('button');b.type='button';
     b.textContent=year===-1?(lang==='zh'?'全部':'All'):year;

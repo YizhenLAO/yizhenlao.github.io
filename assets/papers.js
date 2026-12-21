@@ -1,5 +1,85 @@
 window.PAPERS = [
   {
+    "title": "L³: Scene-Agnostic Visual Localization in the Wild",
+    "zh": "L³：自然场景下的场景无关视觉定位",
+    "authors": "Yu Zhang, Muhua Zhu, Yifei Xue, Tie Ji*, Yizhen Lao*",
+    "venue": "AAAI Conference on Artificial Intelligence (AAAI)",
+    "year": 2027,
+    "thumbnail": "l3-aaai-2027.webp",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "assets/papers/l3-aaai-2027.pdf"
+      },
+      {
+        "label": "Project",
+        "url": "https://sulishii.github.io/L3-Scene-Agnostic-Visual-Localization-in-the-Wild/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/sulishii/L3-Scene-Agnostic-Visual-Localization-in-the-Wild",
+        "note": "review"
+      },
+      {
+        "label": "Supplement",
+        "url": "https://sulishii.github.io/L3-Scene-Agnostic-Visual-Localization-in-the-Wild/assets/supplementary.pdf"
+      }
+    ]
+  },
+  {
+    "title": "RADAR: Glass-Induced Reflection Artifact Detection and Removal for Terrestrial Laser Scanning",
+    "zh": "RADAR：地面激光扫描中的玻璃反射伪影检测与去除",
+    "authors": "Wanpeng Shao, Zeyi Guo, Bo Zhang, Qian Zhang, Bowen Yu, Tie Ji, Yifei Xue, Yizhen Lao*",
+    "venue": "Remote Sensing (RS)",
+    "year": 2026,
+    "thumbnail": "radar-2026.webp",
+    "article": "https://www.mdpi.com/2072-4292/18/22/3987",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "https://mdpi-res.com/d_attachment/remotesensing/remotesensing-18-03987/article_deploy/remotesensing-18-03987.pdf"
+      }
+    ]
+  },
+  {
+    "title": "PIS3R: Very Large Parallax Image Stitching via Deep Three-Dimensional Reconstruction",
+    "zh": "PIS3R：基于深度三维重建的超大视差图像拼接",
+    "authors": "Muhua Zhu#, Xinhao Jin#, Chengbo Wang, Yongcong Zhang, Yifei Xue, Tie Ji*, Yizhen Lao*",
+    "venue": "Engineered Science",
+    "year": 2026,
+    "thumbnail": "pis3r-2026.webp",
+    "article": "https://www.espublisher.com/journals/articledetails/2643",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2508.04236",
+        "note": "preprint"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/zmhcasmy/PIS3R",
+        "note": "coming"
+      }
+    ]
+  },
+  {
+    "title": "Fine-Grained Urban Land-Use Change Detection via Object-Level Topology-Hierarchy Modeling and Spatio-Temporal Graph Interaction",
+    "zh": "基于对象级拓扑层次建模与时空图交互的细粒度城市土地利用变化检测",
+    "authors": "Yuhang Wang, Mengmeng Li, Xiangtao Zheng, Yizhen Lao",
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing (TGRS)",
+    "year": 2026,
+    "coverLabel": "TGRS",
+    "volume": 64,
+    "article": "https://ieeexplore.ieee.org/document/11721401/",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11721401",
+        "note": "ieee"
+      }
+    ]
+  },
+  {
     "title": "Rolling Shutter Camera Self-Calibration",
     "zh": "卷帘快门相机自标定",
     "authors": "Yongcong Zhang，Navid Rabbani, Bangyan Liao, Chengbo Wang, Yizhen Lao，Adrien Bartoli",
@@ -8,9 +88,18 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/abs/2608.01509"
+        "url": "https://arxiv.org/pdf/2608.01509"
+      },
+      {
+        "label": "Project",
+        "url": "https://yongcong-zhang.github.io/Rolling-Shutter-Camera-Self-Calibration/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/Yongcong-Zhang/RSSC"
       }
-    ]
+    ],
+    "thumbnail": "paper-00.webp"
   },
   {
     "title": "Deep Image Stitching for Unmanned Aerial Vehicles",
@@ -21,9 +110,11 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.espublisher.com/journals/articledetails/2164"
+        "url": "https://www.espublisher.com/uploads/article_pdf/es2164.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-01.webp",
+    "article": "https://www.espublisher.com/journals/articledetails/2164"
   },
   {
     "title": "GRASS: Glass Reflection Artifact Suppression Strategy via Virtual Point Removal in LiDAR Point Clouds",
@@ -34,9 +125,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.mdpi.com/2072-4292/18/2/332"
+        "url": "https://mdpi-res.com/d_attachment/remotesensing/remotesensing-18-00332/article_deploy/remotesensing-18-00332-v2.pdf"
+      },
+      {
+        "label": "Data",
+        "url": "https://github.com/wpshao/GRASS"
       }
-    ]
+    ],
+    "thumbnail": "paper-02.webp",
+    "article": "https://www.mdpi.com/2072-4292/18/2/332"
   },
   {
     "title": "ACM Multimedia 2025 Grand Challenge report for Image-to-Video Generation Model Acceleration",
@@ -49,7 +146,8 @@ window.PAPERS = [
         "label": "PDF",
         "url": "assets/papers/paper-04-pdf.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-03.webp"
   },
   {
     "title": "复杂玻璃环境下地面激光雷达点云去噪方法",
@@ -62,7 +160,8 @@ window.PAPERS = [
         "label": "PDF",
         "url": "assets/papers/paper-05-pdf.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-04.webp"
   },
   {
     "title": "BirdNeRF: Fast neural reconstruction of large-scale scenes from aerial imagery",
@@ -73,9 +172,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.nature.com/articles/s41598-025-21206-z"
+        "url": "https://www.nature.com/articles/s41598-025-21206-z.pdf"
+      },
+      {
+        "label": "Data",
+        "url": "https://github.com/Kikihqq/BirdNeRF-Dataset"
       }
-    ]
+    ],
+    "thumbnail": "paper-05.webp",
+    "article": "https://www.nature.com/articles/s41598-025-21206-z"
   },
   {
     "title": "DisorientLiDAR: Physical Attacks on LiDAR-based Localization",
@@ -86,9 +191,10 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/abs/2509.12595"
+        "url": "https://arxiv.org/pdf/2509.12595"
       }
-    ]
+    ],
+    "thumbnail": "paper-06.webp"
   },
   {
     "title": "Faster and Better 3D Splatting via Group Training",
@@ -102,10 +208,15 @@ window.PAPERS = [
         "url": "https://arxiv.org/pdf/2412.07608"
       },
       {
-        "label": "Code",
+        "label": "Project",
         "url": "https://chengbo-wang.github.io/3DGS-with-Group-Training/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/Chengbo-Wang/3DGS-with-Group-Training"
       }
-    ]
+    ],
+    "thumbnail": "paper-07.webp"
   },
   {
     "title": "Predicting rare drug-drug interaction events with dual-granular structure-adaptive and pair variational representation",
@@ -116,13 +227,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.nature.com/articles/s41467-025-59431-9"
+        "url": "https://www.nature.com/articles/s41467-025-59431-9.pdf"
       },
       {
         "label": "Code",
         "url": "https://github.com/MrPhil/RareDDIE"
       }
-    ]
+    ],
+    "thumbnail": "paper-08.webp",
+    "article": "https://www.nature.com/articles/s41467-025-59431-9"
   },
   {
     "title": "IOVS4NeRF: Incremental Optimal View Selection for Large-Scale NeRFs",
@@ -135,7 +248,8 @@ window.PAPERS = [
         "label": "PDF",
         "url": "https://arxiv.org/pdf/2407.18611"
       }
-    ]
+    ],
+    "thumbnail": "paper-09.webp"
   },
   {
     "title": "A spatial hierarchical network learning framework for drug repositioning allowing interpretation from macro to micro scale",
@@ -146,13 +260,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.nature.com/articles/s42003-024-07107-3"
+        "url": "https://www.nature.com/articles/s42003-024-07107-3.pdf"
       },
       {
         "label": "Code",
         "url": "https://github.com/MrPhil/SpHN-VDA"
       }
-    ]
+    ],
+    "thumbnail": "paper-10.webp",
+    "article": "https://www.nature.com/articles/s42003-024-07107-3"
   },
   {
     "title": "Ego-motion Estimation for Vehicles with a Rolling Shutter Camera",
@@ -163,9 +279,12 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://ieeexplore.ieee.org/abstract/document/10620617"
+        "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10620617",
+        "note": "ieee"
       }
-    ]
+    ],
+    "thumbnail": "paper-11.webp",
+    "article": "https://ieeexplore.ieee.org/abstract/document/10620617"
   },
   {
     "title": "RSL-BA: Rolling Shutter Line Bundle Adjustment",
@@ -176,9 +295,14 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/abs/2408.05409"
+        "url": "https://arxiv.org/pdf/2408.05409"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/Yongcong-Zhang/RSL-BA"
       }
-    ]
+    ],
+    "thumbnail": "paper-12.webp"
   },
   {
     "title": "Towards Nonlinear-Motion-Aware and Occlusion-Robust Rolling Shutter Correction",
@@ -189,13 +313,22 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/abs/2303.18125"
+        "url": "https://arxiv.org/pdf/2303.18125"
+      },
+      {
+        "label": "Project",
+        "url": "https://delinqu.github.io/QRSC/"
       },
       {
         "label": "Code",
-        "url": "https://github.com/DelinQu/rspy/"
+        "url": "https://github.com/DelinQu/QRSC"
+      },
+      {
+        "label": "Video",
+        "url": "https://youtu.be/Or-yvKHUrZ0"
       }
-    ]
+    ],
+    "thumbnail": "paper-13.webp"
   },
   {
     "title": "Fast Rolling Shutter Correction in the Wild",
@@ -212,7 +345,8 @@ window.PAPERS = [
         "label": "Code",
         "url": "https://github.com/DelinQu/rspy/"
       }
-    ]
+    ],
+    "thumbnail": "paper-14.webp"
   },
   {
     "title": "Revisiting Rolling Shutter Bundle Adjustment: Toward Accurate and Fast Solution",
@@ -223,13 +357,18 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/abs/2209.08503"
+        "url": "https://arxiv.org/pdf/2209.08503"
+      },
+      {
+        "label": "Project",
+        "url": "https://delinqu.github.io/NW-RSBA/"
       },
       {
         "label": "Code",
-        "url": "https://delinqu.github.io/NW-RSBA/"
+        "url": "https://github.com/DelinQu/NW-RSBA"
       }
-    ]
+    ],
+    "thumbnail": "paper-15.webp"
   },
   {
     "title": "DFR: Depth from Rotation by Uncalibrated Image Rectification with Latitudinal Motion Assumption",
@@ -240,9 +379,14 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://arxiv.org/pdf/2307.05129.pdf"
+        "url": "https://arxiv.org/pdf/2307.05129"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/Yongcong-Zhang/DFR"
       }
-    ]
+    ],
+    "thumbnail": "paper-16.webp"
   },
   {
     "title": "FEC: Fast Euclidean Clustering for Point Cloud Segmentation",
@@ -253,13 +397,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.mdpi.com/2504-446X/6/11/325/pdf?version=1666876162"
+        "url": "https://mdpi-res.com/d_attachment/drones/drones-06-00325/article_deploy/drones-06-00325-v2.pdf"
       },
       {
         "label": "Code",
         "url": "https://github.com/YizhenLAO/FEC"
       }
-    ]
+    ],
+    "thumbnail": "paper-17.webp",
+    "article": "https://www.mdpi.com/2504-446X/6/11/325"
   },
   {
     "title": "Augmenting TV Shows via Uncalibrated Camera Small Motion Tracking in Dynamic Scene",
@@ -272,7 +418,8 @@ window.PAPERS = [
         "label": "PDF",
         "url": "assets/papers/paper-19-pdf.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-18.webp"
   },
   {
     "title": "Solving Rolling Shutter 3D Vision Problems using Analogies with Non-rigidity",
@@ -283,13 +430,11 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://link.springer.com/article/10.1007/s11263-020-01368-1"
-      },
-      {
-        "label": "PDF",
         "url": "assets/papers/paper-20-pdf.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-19.webp",
+    "article": "https://link.springer.com/article/10.1007/s11263-020-01368-1"
   },
   {
     "title": "Rolling Shutter Homography and its Applications",
@@ -300,17 +445,15 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://ieeexplore.ieee.org/xpl/tocresult.jsp?isnumber=4359286"
-      },
-      {
-        "label": "PDF",
         "url": "assets/papers/paper-21-pdf.pdf"
       },
       {
         "label": "Supplement",
         "url": "assets/papers/paper-21-supplymentalmeterial.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-20.webp",
+    "article": "https://ieeexplore.ieee.org/document/9020067/"
   },
   {
     "title": "3D Vision Geometry for Rolling Shutter Cameras",
@@ -321,9 +464,10 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://tel.archives-ouvertes.fr/tel-02276486/document"
+        "url": "https://theses.hal.science/tel-02276486/document"
       }
-    ]
+    ],
+    "thumbnail": "paper-21.webp"
   },
   {
     "title": "Rolling Shutter Pose and Ego-motion Estimation using Shape-from-Template",
@@ -336,7 +480,8 @@ window.PAPERS = [
         "label": "PDF",
         "url": "assets/papers/paper-23-pdf.pdf"
       }
-    ]
+    ],
+    "thumbnail": "paper-22.webp"
   },
   {
     "title": "A Robust Method for Strong Rolling Shutter Effects Correction Using Lines with Automatic Feature Selection",
@@ -354,10 +499,11 @@ window.PAPERS = [
         "url": "assets/papers/paper-24-supplymentalmeterial.pdf"
       },
       {
-        "label": "PDF",
+        "label": "Video",
         "url": "https://youtu.be/aNnlblYHqB8"
       }
-    ]
+    ],
+    "thumbnail": "paper-23.webp"
   },
   {
     "title": "Robustified SfM with Rolling-Shutter Camera Using Straightness Constraint",
@@ -368,8 +514,10 @@ window.PAPERS = [
     "links": [
       {
         "label": "PDF",
-        "url": "https://www.sciencedirect.com/science/article/pii/S0167865518301247"
+        "url": "https://hal.science/hal-03032638/document"
       }
-    ]
+    ],
+    "thumbnail": "paper-24.webp",
+    "article": "https://www.sciencedirect.com/science/article/pii/S0167865518301247"
   }
 ];

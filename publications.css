@@ -80,10 +80,39 @@
   background: #f4f4f4;
 }
 .paper-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.paper-journal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #405463;
+  background: #e9eef1;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.paper-journal strong { font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+.paper-journal span { font-size: 9px; letter-spacing: .02em; }
 .paper-copy { position: relative; min-width: 0; width: 100%; }
 .paper-title { margin: 0; font-size: 14px; line-height: 1.6; color: #454545; font-weight: 500; }
 .paper-title a { cursor: pointer; }
 .paper-authors, .paper-venue { margin: 0; font-size: 12px; line-height: 1.6; color: #747474; font-weight: 400; overflow-wrap: break-word; }
+.paper-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 3px;
+  color: #454545;
+  font-size: 12px;
+  font-weight: 500;
+}
+.paper-resources a {
+  padding: 2px 0;
+  text-decoration: underline;
+  text-decoration-color: #b8b8b8;
+  text-underline-offset: 3px;
+}
+.paper-resources a span { font-weight: 400; color: #737373; }
+.paper-resources a:is(:hover,:focus-visible) { color: #000; text-decoration-color: currentColor; }
 .pub-footer { padding-top: 40px; padding-bottom: 60px; font-size: 12px; color: #747474; }
 @media (max-width: 1200px) {
   .pub-desktop-nav { display: none; }
@@ -97,4 +126,6 @@
   .paper-row { flex-flow: column nowrap; align-items: flex-start; }
   .paper-image { align-self: flex-start; margin-right: 0; margin-bottom: 10px; }
   .paper-copy { padding: 6px 0; }
+  .paper-resources { gap: 0 18px; }
+  .paper-resources a { padding: 6px 0; }
 }
