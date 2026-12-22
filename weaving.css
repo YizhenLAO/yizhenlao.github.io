@@ -1,4 +1,4 @@
-/* The two project entrances share the same moving brocade panels. */
+/* Moving brocade panels on the project page. */
 [data-weaving] {
   position: relative;
   isolation: isolate;
@@ -96,12 +96,8 @@
 }
 
 /* Selected Work on the personal homepage */
-.selected::before {
-  background: linear-gradient(#06060bc9, transparent 26%, transparent 74%, #06060b85),
-    radial-gradient(ellipse at 50% 51%, #08080bf7 0%, #08080bd6 22%, #08080b30 58%);
-}
+.selected { background: var(--work); color: #f9f8f3; --lavender: #c3beff; }
 .selected .section-heading h2 { opacity: .9; }
-.selected .wall-toggle { position: absolute; right: 24px; bottom: 24px; }
 .project-title-link { display: block; padding: 28px 4px; text-shadow: 0 2px 14px #000; }
 .project-title-link:hover { opacity: 1; }
 .work-name {
@@ -199,8 +195,6 @@
 @media (max-width: 660px) {
   .weaving-page { --edge: 6vw; }
   .motif-wall { gap: 2.1vw; }
-  .selected::before { background: linear-gradient(#06060bb5,transparent 20%,#07070ac9 43%,#07070aec 54%,transparent 79%,#06060b70); }
-  .selected .wall-toggle { right: 16px; bottom: 16px; }
   .work-name { font-size: clamp(27px,7.7vw,40px); }
   .weave-mark { width: 14vw; }
   .weave-bar .weave-back, .weave-tools .language, .weave-label, .weave-end { font-size: 10px; letter-spacing: .12em; }
