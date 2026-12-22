@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Weaving with AI (织颜纺颂), a Dong brocade design studio developed at Hunan University. Explore the motifs, the structure of a repeat, and the making of a design.">
+  <title>Weaving with AI · Yizhen Lao</title>
+  <link rel="stylesheet" href="styles.css?v=weave-1">
+  <link rel="stylesheet" href="weaving.css?v=1">
+</head>
+<body class="weaving-page">
+  <a class="skip" href="#story" data-zh="跳至项目介绍">Skip to project</a>
+  <main>
+    <header class="weave-cover" id="top" data-weaving>
+      <div class="motif-wall" aria-hidden="true"></div>
+      <div class="weave-bar">
+        <a class="weave-back" href="index.html#selected-work"><span class="thread-arrow" aria-hidden="true"></span><span data-zh="精选作品">Selected Work</span></a>
+        <div class="weave-tools">
+          <div class="language" role="group" aria-label="Language" data-label-zh="语言">
+            <button type="button" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          </div>
+          <button class="wall-toggle" type="button" aria-label="Pause patterns" hidden></button>
+        </div>
+      </div>
+      <div class="weave-heading">
+        <div class="weave-lockup">
+          <img class="weave-mark" src="assets/weaving/logo-cn.png" width="884" height="948" alt="">
+          <div>
+            <p class="weave-label"><span data-zh="侗锦智能设计">Dong brocade design</span> <span aria-hidden="true">/</span> <time datetime="2026">2026</time></p>
+            <h1 data-zh="织颜纺颂">Weaving with AI</h1>
+          </div>
+        </div>
+        <a class="studio-link" href="https://www.dong-ai.cn/" target="_blank" rel="noopener"><span data-zh="访问项目官网">Visit project website</span><span class="thread-arrow" aria-hidden="true"></span></a>
+      </div>
+    </header>
+
+    <article class="weave-story" id="story" aria-label="Project overview" data-label-zh="项目介绍">
+      <div class="weave-intro">
+        <div class="weave-credit">
+          <h2 class="weave-label" data-zh="湖南大学">Hunan University</h2>
+          <p data-zh="设计艺术学院">School of Design</p>
+        </div>
+        <div class="weave-prose">
+          <p class="weave-lead" data-zh="一朵花、一只鸟，怎样在经纬之间铺展成一幅侗锦？">How does a single flower or bird become a pattern that spans a whole piece of Dong brocade?</p>
+          <p data-zh="在「织颜纺颂」中，我们用「锦谱」记录纹样的寓意、配色和排列方式。织娘和设计师可以从一个熟悉的纹样出发，借助 AI 尝试不同组合，再逐处调整图案。">In Weaving with AI, we use a notation called Jinpu to record what a motif means, which colours it uses and how it repeats. Weavers and designers can start with a familiar motif, explore variations with AI and edit individual details.</p>
+        </div>
+      </div>
+
+      <section class="weave-study" aria-labelledby="structure-title">
+        <div class="study-header">
+          <h2 id="structure-title" data-zh="侗锦的构图">The structure of a pattern</h2>
+          <div class="weave-options" role="group" aria-label="Brocade composition" data-label-zh="选择侗锦构图" hidden>
+            <button type="button" data-weave-mode="large" aria-pressed="true" aria-controls="large" data-zh="大花锦">Large motifs</button>
+            <button type="button" data-weave-mode="small" aria-pressed="false" aria-controls="small" data-zh="小花锦">Small motifs</button>
+          </div>
+        </div>
+        <figure id="large">
+          <video controls muted loop playsinline preload="none" width="960" height="438" poster="assets/weaving/large.webp" src="assets/weaving/large.mp4" aria-label="Large motifs arranged around a central diamond" data-label-zh="大花锦从中心菱形向外展开的构成动画"></video>
+          <figcaption data-zh="大花锦以中央的菱形为起点。纹样沿对角线向两侧展开，最后用边饰围合整幅织锦。">In large-motif brocade, a central diamond sets the proportions. The design grows along the diagonals until a woven border frames the whole piece.</figcaption>
+        </figure>
+        <figure id="small">
+          <video controls muted loop playsinline preload="none" width="960" height="438" poster="assets/weaving/small.webp" src="assets/weaving/small.mp4" aria-label="Small motifs repeated in rows and mirrored across a centre line" data-label-zh="小花锦沿中心线对称排布的构成动画"></video>
+          <figcaption data-zh="小花锦把单个纹样连成一排，再以中间的一排为轴，上下对称地逐层织出锦面。">In small-motif brocade, each motif repeats across a row. Rows mirror each other above and below the central band.</figcaption>
+        </figure>
+      </section>
+
+      <section class="weave-study" aria-labelledby="design-title">
+        <div class="study-header">
+          <h2 id="design-title" data-zh="从纹样到领带">From motif to necktie</h2>
+        </div>
+        <figure>
+          <video controls muted loop playsinline preload="none" width="960" height="438" poster="assets/weaving/design.webp" src="assets/weaving/design.mp4" aria-label="Designing a patterned necktie with the AI assistant" data-label-zh="在织颜纺颂中生成纹样并预览领带设计的操作演示"></video>
+          <figcaption data-zh="向 AI 助手描述一条领带，比较生成的纹样，调整配色和图案大小，再预览领带搭配衬衫的效果。">Describe a necktie to the AI assistant, compare patterns, adjust the colours and scale, then preview the tie against a shirt.</figcaption>
+        </figure>
+      </section>
+    </article>
+  </main>
+  <footer class="weave-footer">
+    <a class="weave-signature" href="https://www.dong-ai.cn/" target="_blank" rel="noopener">
+      <img src="assets/weaving/logo-en.png" width="900" height="332" alt="Weaving with AI">
+      <span>dong-ai.cn <span class="thread-arrow" aria-hidden="true"></span></span>
+    </a>
+    <div class="weave-end">
+      <a href="index.html" data-zh="劳奕臻">Yizhen Lao</a>
+      <a href="#top"><span data-zh="回到顶部">Back to top</span> ↑</a>
+    </div>
+  </footer>
+  <script src="language.js"></script>
+  <script src="weaving.js?v=1"></script>
+</body>
+</html>

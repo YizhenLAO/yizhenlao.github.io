@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yizhen Lao, Professor at the School of Design, Hunan University. Research at the intersection of AI, design and spatial computing.">
   <title>Yizhen Lao · AI &amp; Design</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=weave-1">
+  <link rel="stylesheet" href="weaving.css?v=1">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -67,18 +68,18 @@
       </div>
     </section>
 
-    <section class="section selected" id="selected-work">
+    <section class="section selected" data-weaving id="selected-work">
       <div class="section-heading">
         <span class="section-number">03</span>
         <h2 data-i18n="selected">Selected Work</h2>
         <span class="heading-count">01</span>
       </div>
-      <article class="project">
-        <button class="project-title-link" type="button" data-dialog="project">
-          <span data-i18n="projectTitle">Weaving with AI</span><time datetime="2026">2026</time>
-        </button>
-      </article>
-      <div class="work-background" aria-hidden="true"><img src="assets/reel-1.webp" alt="" loading="lazy"></div>
+      <div class="motif-wall" aria-hidden="true"></div>
+      <a class="project-title-link" href="weaving.html">
+        <span class="work-name"><span data-i18n="projectTitle">Weaving with AI</span><time datetime="2026">2026</time></span>
+        <span class="work-invitation"><span data-i18n="viewProject">View project</span><span class="thread-arrow" aria-hidden="true"></span></span>
+      </a>
+      <button class="wall-toggle" type="button" aria-label="Pause patterns" hidden></button>
     </section>
 
   </main>
@@ -87,11 +88,8 @@
     <a href="mailto:yizhenlao@hnu.edu.cn">yizhenlao@hnu.edu.cn</a>
     <a href="#top" data-i18n="backTop">Back to top ↑</a>
   </footer>
-  <dialog id="detail-dialog">
-    <button type="button" class="dialog-close" aria-label="Close">×</button>
-    <div id="dialog-content"></div>
-  </dialog>
   <script src="language.js"></script>
-  <script src="app.js?v=hero-321"></script>
+  <script src="app.js?v=weave-1"></script>
+  <script src="weaving.js?v=1"></script>
 </body>
 </html>

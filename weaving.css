@@ -1,0 +1,220 @@
+/* The two project entrances share the same moving brocade panels. */
+[data-weaving] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #09090b;
+  color: #f9f8f3;
+  --lavender: #c3beff;
+}
+.motif-wall {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: start;
+  gap: .9vw;
+  overflow: hidden;
+}
+.motif-strip {
+  min-width: 0;
+  animation: shuttle var(--cycle) linear infinite;
+}
+.motif-strip:nth-child(even) { animation-direction: reverse; }
+.motif-panel { position: relative; padding-bottom: 6.7%; }
+.motif-panel img { display: block; width: 100%; height: auto; }
+.motif-colour {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  box-shadow: 0 0 0 1.5px #aaa1ff, 0 0 18px #7860ff66;
+  animation: thread-colour 29s ease-in-out var(--phase) infinite;
+}
+.motif-wall:not(.moving) :is(.motif-strip, .motif-colour) { animation-play-state: paused; }
+@keyframes shuttle { to { transform: translateY(-50%); } }
+@keyframes thread-colour { 0%, 20%, 100% {opacity:0} 5%, 14% {opacity:1} }
+@media (hover: hover) {
+  .motif-wall.moving .motif-panel:hover .motif-colour { opacity: 1 !important; }
+}
+[data-weaving]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.wall-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: #09090b80;
+  border: 1px solid #ffffff75;
+  border-radius: 50%;
+}
+.wall-toggle::before {
+  content: "";
+  width: 5px;
+  height: 12px;
+  border-inline: 2px solid;
+}
+.wall-toggle.stopped::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 10px solid currentColor;
+}
+.thread-arrow {
+  display: inline-block;
+  position: relative;
+  width: 1.55em;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+}
+.thread-arrow::after {
+  position: absolute;
+  content: "";
+  right: 0;
+  top: 50%;
+  width: .55em;
+  height: .55em;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+.weave-label, .weave-back, .work-invitation, .weave-end {
+  margin: 0;
+  font: 700 11px/1.4 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Selected Work on the personal homepage */
+.selected::before {
+  background: linear-gradient(#06060bc9, transparent 26%, transparent 74%, #06060b85),
+    radial-gradient(ellipse at 50% 51%, #08080bf7 0%, #08080bd6 22%, #08080b30 58%);
+}
+.selected .section-heading h2 { opacity: .9; }
+.selected .wall-toggle { position: absolute; right: 24px; bottom: 24px; }
+.project-title-link { display: block; padding: 28px 4px; text-shadow: 0 2px 14px #000; }
+.project-title-link:hover { opacity: 1; }
+.work-name {
+  display: block;
+  font: 500 clamp(32px, 4.8vw, 78px)/1.15 var(--serif);
+  letter-spacing: -.035em;
+}
+.work-name time {
+  display: inline-block;
+  font-size: .44em;
+  font-weight: 400;
+  letter-spacing: .025em;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: #e5e3ee;
+}
+.work-name time::before { content: "/"; margin: 0 .62em; color: var(--lavender); }
+.work-invitation, .weave-back, .studio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+}
+.work-invitation { margin-top: 2.1em; }
+.work-invitation .thread-arrow { transition: transform .3s ease; }
+.project-title-link:is(:hover,:focus-visible) .thread-arrow { transform: translateX(6px); }
+
+/* Project page */
+.weaving-page { --edge: clamp(24px, 5.8vw, 130px); background: #f2f1ed; color: #101015; }
+.weave-cover {
+  min-height: 80vh;
+  min-height: clamp(550px, 83svh, 1120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2.2vw, 36px) var(--edge) clamp(34px, 4.6vw, 86px);
+}
+.weave-cover::before {
+  background: linear-gradient(to bottom, #08080aeb, #08080a00 22%, #08080a00 53%, #08080acc 80%, #08080a 100%);
+}
+.weave-bar, .weave-tools, .weave-heading, .weave-lockup, .study-header, .weave-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.weave-back { padding-block: 12px; }
+.weave-back .thread-arrow { transform: rotate(180deg); }
+.weave-tools { gap: clamp(14px,2.5vw,40px); }
+.weave-tools .language { position: static; }
+.weave-tools .language button { padding: 12px 4px; }
+.weave-heading { gap: 2rem; align-items: flex-end; }
+.weave-lockup { justify-content: flex-start; gap: clamp(16px,2vw,42px); }
+.weave-mark { display: block; width: clamp(62px,7.5vw,135px); height: auto; }
+.weave-lockup .weave-label { color: #e4e3ed; margin: 0 0 .85em .32em; }
+.weave-label span[aria-hidden] { padding: 0 .75em; color: var(--lavender); }
+.weave-heading h1 {
+  margin: 0;
+  font: 400 clamp(50px,6.6vw,128px)/1 var(--serif);
+  letter-spacing: -.055em;
+}
+.studio-link { border-bottom: 1px solid #c3beffb0; padding: .35em 0; margin-bottom: .26em; font-size: clamp(16px,1.45vw,24px); }
+.studio-link .thread-arrow, .weave-signature .thread-arrow { transform: rotate(-45deg); width: 1em; }
+.studio-link:hover, .weave-back:hover { color: var(--lavender); opacity: 1; }
+.weave-story { width: min(calc(100% - 2 * var(--edge)), 1380px); margin: auto; padding: clamp(60px, 7.5vw, 132px) 0; }
+.weave-intro { display: grid; grid-template-columns: 1fr 2.3fr; gap: 4vw; }
+.weave-credit { padding-top: .65em; }
+.weave-credit p { margin: .5em 0 0; color: #565460; font-size: 18px; }
+.weave-prose p { max-width: 39em; font: 400 clamp(19px,1.55vw,25px)/1.55 var(--serif); margin: 1.25em 0 0; }
+.weave-prose .weave-lead, .study-header h2 {
+  font: 400 clamp(34px,3.5vw,62px)/1.11 var(--serif);
+  letter-spacing: -.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+.weave-study { margin-top: clamp(64px,7.5vw,124px); padding-top: clamp(28px,3.5vw,60px); border-top: 1px solid #10101540; }
+.study-header { gap: 1.2em; align-items: baseline; margin-bottom: clamp(22px,2.6vw,48px); }
+.weave-options { display: flex; gap: 1.6em; }
+.weave-options button { font-size: clamp(16px,1.35vw,22px); white-space: nowrap; border: 0; background: none; padding: .45em 0; color: #68666d; }
+.weave-options button[aria-pressed="true"] { color: #101015; box-shadow: inset 0 -2px; }
+.weave-study figure { margin: 0; }
+.weave-study video { display: block; width: 100%; height: auto; background: #0b0b0d; object-fit: contain; }
+.weave-study figcaption { margin-top: 1em; font: 400 clamp(16px,1.3vw,21px)/1.5 var(--serif); color: #474651; max-width: 44em; }
+.weave-footer { background: #0b0b0d; color: #f8f7f3; padding: clamp(62px,7vw,118px) var(--edge) 30px; }
+.weave-signature { width: fit-content; margin: auto; display: grid; justify-items: center; gap: 1.5em; font-size: 20px; }
+.weave-signature img { width: clamp(178px,18vw,280px); height: auto; }
+.weave-end { border-top: 1px solid #ffffff40; margin-top: 5em; padding-top: 2.3em; }
+:lang(zh) .work-name, :lang(zh) .weave-heading h1 { letter-spacing: .08em; }
+:lang(zh) .weave-prose p, :lang(zh) .weave-study figcaption { line-height: 1.75; }
+:lang(zh) .weave-prose .weave-lead, :lang(zh) .study-header h2 { letter-spacing: .01em; line-height: 1.35; }
+
+@media (max-width: 960px) {
+  .weave-heading, .study-header { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .motif-wall { gap: 1.25vw; }
+  .weave-cover::before { background: linear-gradient(#08080ae6, transparent 22%, transparent 43%, #08080aeb 84%, #08080a); }
+}
+@media (max-width: 660px) {
+  .weaving-page { --edge: 6vw; }
+  .motif-wall { gap: 2.1vw; }
+  .selected::before { background: linear-gradient(#06060bb5,transparent 20%,#07070ac9 43%,#07070aec 54%,transparent 79%,#06060b70); }
+  .selected .wall-toggle { right: 16px; bottom: 16px; }
+  .work-name { font-size: clamp(27px,7.7vw,40px); }
+  .weave-mark { width: 14vw; }
+  .weave-bar .weave-back, .weave-tools .language, .weave-label, .weave-end { font-size: 10px; letter-spacing: .12em; }
+  .weave-heading h1 { font-size: 9vw; }
+  .weave-lockup { gap: 3.2vw; }
+  .weave-lockup .weave-label { margin: 0 0 .65em .1em; font-size: clamp(8px,2.4vw,11px); }
+  .weave-tools { gap: 10px; }
+  .weave-intro { grid-template-columns: 1fr; gap: 26px; }
+  .weave-credit { padding-top: 0; }
+  .weave-credit p { font-size: 16px; }
+  .weave-prose .weave-lead, .study-header h2 { font-size: clamp(29px,7.8vw,39px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep a meaningful still when stopped. Only the play button can start it. */
+  .motif-wall .motif-strip { animation-duration: var(--cycle) !important; }
+  .motif-wall .motif-colour { animation-duration: 29s !important; }
+}
