@@ -124,39 +124,40 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   text-transform: uppercase; letter-spacing: .2em; text-decoration: none;
 }
 .text-link span[aria-hidden] { display: none; }
-.affiliations, .affiliation-pair {
+.affiliations {
+  display: grid;
+  grid-template-columns: 128px 126px 179px 110px 152px;
+  column-gap: 40px;
+  margin-top: clamp(54px, 10svh, 112px);
+}
+.affiliations a {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 64px;
 }
-.affiliations {
-  margin-top: clamp(54px, 10svh, 112px);
-  gap: 44px;
-  /* Blend the white paper of the supplied marks into the About background. */
-  mix-blend-mode: multiply;
+.affiliations a:hover { opacity: 1; }
+.affiliations img { display: block; flex: none; height: auto; }
+/* Align the lettering, accounting for the tall ampersand and uneven margins. */
+.hnu-mark {
+  width: min(128px, 100%);
+  aspect-ratio: 881 / 280;
+  object-fit: cover;
+  object-position: top; /* Red lockup in the upper half of the supplied file. */
 }
-.affiliation-pair { gap: 26px; }
-.affiliations a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  filter: grayscale(1);
-  opacity: .68;
-  transition: filter .28s ease, opacity .28s ease;
-}
-.affiliations a:is(:hover, :focus-visible, :active) { filter: none; opacity: 1; }
-.affiliations img { display: block; height: auto; }
-/* The university supplied red and green versions stacked in one file. */
-.affiliations .hnu-mark { width: 124px; height: 40px; object-fit: cover; object-position: top; }
-.design-mark { width: 116px; }
-.ycii-mark { width: 174px; }
-.lushan-mark { width: 118px; }
-.dcid-mark { width: 172px; }
+.design-mark { width: min(126px, 100%); transform: translateY(-12%); }
+.ycii-mark { width: min(183px, 102%); transform: translate(1.1%, 2%); }
+.lushan-mark { width: 126px; transform: translate(-1.6%, -5%); }
+.dcid-mark { width: 164px; transform: translate(-.5%, -10.5%); }
+.ycii-mark, .lushan-mark, .dcid-mark { filter: url(#logo-paper); }
 @media (max-width: 899px) {
-  .affiliations { flex-direction: column; gap: 19px; margin-top: clamp(36px, 7svh, 68px); }
-  .affiliation-pair { width: min(312px, 92vw); justify-content: space-around; gap: 16px; }
-  .ycii-mark { width: min(160px, 45vw); }
-  .lushan-mark { width: min(110px, 32vw); }
+  .affiliations {
+    width: min(368px, 100%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px clamp(16px, 6vw, 32px);
+    margin-top: clamp(36px, 7svh, 68px);
+  }
+  .affiliations a:last-child { grid-column: 1 / -1; justify-self: center; }
 }
 .publications { background: var(--paper); padding: 110px max(20px, calc((100vw - 960px) / 2)) 80px; text-align: left; }
 .publications .section-heading { position: static; width: 100%; margin-bottom: 20px; }
