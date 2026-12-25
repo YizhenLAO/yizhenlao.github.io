@@ -15,8 +15,8 @@ const copy = {
     bioText:'I am a professor and doctoral supervisor at the School of Design, Hunan University. My research spans computer vision, media computing, immersive perception and interaction design, and the digitization of cultural heritage.',
     bioPast:'I previously worked as a postdoctoral researcher in the ComSee group at Institut Pascal, CNRS and Université Clermont Auvergne. I received my PhD from Université Clermont Auvergne, my master’s degree in Geo-information Science and Earth Observation from the University of Twente, and my bachelor’s degree in Spatial Informatics and Digitalized Technology from Wuhan University.',
     cv:'Download CV', university:'University profile',
-    pdf:'PDF', code:'Code', supplement:'Supplement', close:'Close', pause:'Pause animation', play:'Play animation',
-    skip:'Skip to content', nav:'Main navigation', language:'Language', controls:'Featured image controls', featured:'Featured research'
+    pdf:'PDF', code:'Code', supplement:'Supplement', close:'Close', pause:'Pause video', play:'Play video',
+    skip:'Skip to content', nav:'Main navigation', language:'Language', controls:'Featured video controls', featured:'Featured research'
   },
   zh: {
     name:'劳奕臻', brandSub:'湖南大学设计艺术学院教授', professor:'教授', school:'湖南大学设计艺术学院', selected:'精选作品', reflections:'学术与动态',
@@ -34,14 +34,19 @@ const copy = {
     bioText:'我是湖南大学设计艺术学院教授、博士生导师。研究方向包括计算机视觉、媒体计算、沉浸感知与交互设计、文化遗产数字化。',
     bioPast:'曾在法国国家科学研究中心与克莱蒙奥弗涅大学所属的帕斯卡研究所 ComSee 团队从事博士后研究。博士毕业于克莱蒙奥弗涅大学，硕士毕业于荷兰特温特大学，研究方向为地理信息科学与地球观测，本科毕业于武汉大学空间信息与数字化技术专业。',
     cv:'下载简历', university:'学校个人主页',
-    pdf:'论文', code:'代码', supplement:'补充材料', close:'关闭', pause:'暂停动画', play:'播放动画',
+    pdf:'论文', code:'代码', supplement:'补充材料', close:'关闭', pause:'暂停视频', play:'播放视频',
     skip:'跳至正文', nav:'主导航', language:'语言', controls:'精选影像控制', featured:'精选研究'
   }
 };
 copy.zh.searchPlaceholder = '搜索标题、作者或期刊会议';
 let lang='en';
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroImage=document.querySelector('#hero-image');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const slides=[...document.querySelectorAll('.hero-media video')];
+const slideButtons=[...document.querySelectorAll('[data-slide]')];
+const pauseButton=document.querySelector('#reel-pause');
+let playing=!reducedMotion.matches;
+let slideIndex=0;
+let inView=false;
 function t(key){return copy[lang][key] || key;}
 function setLanguage(next){
   lang=next;
@@ -58,25 +63,73 @@ function setLanguage(next){
   document.querySelector('.hero').setAttribute('aria-label',t('featured'));
   document.querySelector('.reel-controls').setAttribute('aria-label',t('controls'));
   document.title=t('name')+' · '+t('brandSub');
-  updateSlide();
+  slideButtons.forEach((button,i)=>{
+    button.setAttribute('aria-label',lang==='zh' ? `第 ${i+1} 段视频，共 ${slides.length} 段` : `Video ${i+1} of ${slides.length}`);
+  });
+  updateControls();
 }
-const slides=[
-  {name:'hero-video3',duration:15000},
-  {name:'hero-video2',duration:8200},
-  {name:'hero-gfi',duration:12000}
-];
-let slideIndex=0, slideTimer;
-function updateSlide(){
-  clearTimeout(slideTimer);
-  const ext=playing?'gif':'webp';
-  const src='assets/'+slides[slideIndex].name+'.'+ext;
-  if(heroImage.getAttribute('src')!==src) heroImage.src=src;
-  document.querySelectorAll('[data-slide]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.slide)===slideIndex)));
-  if(playing) slideTimer=setTimeout(()=>{slideIndex=(slideIndex+1)%slides.length;updateSlide();},slides[slideIndex].duration);
-  const pause=document.querySelector('#reel-pause');
-  pause.textContent=playing?'Ⅱ':'▶';
-  pause.setAttribute('aria-label',t(playing?'pause':'play'));
+function updateControls(){
+  slideButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===slideIndex)));
+  pauseButton.textContent=playing?'Ⅱ':'▶';
+  pauseButton.setAttribute('aria-label',t(playing?'pause':'play'));
 }
-document.querySelector('#reel-pause').addEventListener('click',()=>{playing=!playing;updateSlide();});
-document.querySelectorAll('[data-slide]').forEach(button=>button.addEventListener('click',()=>{slideIndex=Number(button.dataset.slide);updateSlide();}));
+function syncPlayback(){
+  const video=slides[slideIndex];
+  if(!playing || !inView || document.hidden){
+    video.pause();
+    return;
+  }
+  video.play().catch(error=>{
+    // Leave the poster and a working play button when autoplay is blocked.
+    if(error.name==='AbortError' || video!==slides[slideIndex]) return;
+    playing=false;
+    updateControls();
+  });
+}
+function selectSlide(index){
+  if(index!==slideIndex){
+    const previous=slides[slideIndex];
+    previous.pause();
+    previous.hidden=true;
+    slideIndex=index;
+    const video=slides[index];
+    video.hidden=false;
+    if(video.currentTime>0) video.currentTime=0;
+  }
+  updateControls();
+  syncPlayback();
+}
+slides.forEach((video,index)=>{
+  video.muted=true;
+  const next=(index+1)%slides.length;
+  // Use the original frames, including all 40 seconds of the 15-second tour.
+  video.addEventListener('loadedmetadata',()=>{
+    video.defaultPlaybackRate=video.playbackRate=video.duration/Number(video.dataset.seconds);
+  });
+  video.addEventListener('timeupdate',()=>{
+    if(video.paused || index!==slideIndex || navigator.connection?.saveData) return;
+    if((video.duration-video.currentTime)/video.playbackRate<6 && slides[next].preload==='none'){
+      slides[next].preload='auto';
+    }
+  });
+  video.addEventListener('ended',()=>{
+    if(index===slideIndex && playing) selectSlide(next);
+  });
+  slideButtons[index].addEventListener('click',()=>selectSlide(index));
+});
+pauseButton.addEventListener('click',()=>{
+  playing=!playing;
+  updateControls();
+  syncPlayback();
+});
+reducedMotion.addEventListener('change',event=>{
+  playing=!event.matches;
+  updateControls();
+  syncPlayback();
+});
+document.addEventListener('visibilitychange',syncPlayback);
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  syncPlayback();
+}).observe(document.querySelector('.hero'));
 initSiteLanguage(setLanguage, { home: true });

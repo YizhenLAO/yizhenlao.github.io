@@ -42,8 +42,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   overflow: hidden; background: var(--ink); color: #fff; text-align: center;
 }
 .hero-media, .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
-.hero-shade { background: transparent; }
+.hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade {
+  background: radial-gradient(ellipse at 50% 45%, #090c1d55, transparent 62%),
+              linear-gradient(#090c1d24, #090c1d14 65%, #090c1d65);
+}
+.hero .site-header { text-shadow: 0 1px 6px #090c1d80; }
 .site-header { position: absolute; inset: 0; pointer-events: none; }
 .site-header a, .site-header button, .site-header .language { pointer-events: auto; }
 .brand {
